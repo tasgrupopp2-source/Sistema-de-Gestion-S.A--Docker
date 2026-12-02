@@ -1,0 +1,9 @@
+{% if is_paginated %}
+<nav class="pagination" aria-label="Paginacion">
+{% with query=request.GET.urlencode %}
+{% if page_obj.has_previous %}<a class="page-btn" href="?{{ query }}&page={{ page_obj.previous_page_number }}">Anterior</a>{% endif %}
+<span>Pagina {{ page_obj.number }} de {{ paginator.num_pages }}</span>
+{% if page_obj.has_next %}<a class="page-btn" href="?{{ query }}&page={{ page_obj.next_page_number }}">Siguiente</a>{% endif %}
+{% endwith %}
+</nav>
+{% endif %}

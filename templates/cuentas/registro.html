@@ -1,0 +1,24 @@
+{% extends 'base.html' %}{% load static %}
+{% block title %}Crear cuenta{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/form_crud.css' %}">{% endblock %}
+
+{% block content %}
+<section class="crud-view">
+<a class="back-link" href="{% url 'cuentas:login' %}">← Volver al ingreso</a>
+<div class="crud-head">
+<div>
+<p class="eyebrow">Unite a Sabores Andinos</p>
+<h1>Crear cuenta</h1>
+<p>Completa tus datos para gestionar tus especias con excelencia. El administrador debera aprobar tu cuenta.</p>
+</div>
+</div>
+<form method="post" class="crud-card">{% csrf_token %}
+<div class="form-grid">
+{% include 'componentes/formulario.html' %}
+</div>
+<div class="form-actions">
+<button class="btn-primary" type="submit">Enviar solicitud</button>
+</div>
+</form>
+</section>
+{% endblock %}

@@ -1,0 +1,25 @@
+{% extends 'base.html' %}{% load static %}
+{% block title %}Cambiar estado — Pedido #{{ object.pk }}{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/form_crud.css' %}">{% endblock %}
+
+{% block content %}
+<section class="crud-view">
+<a class="back-link" href="{{ object.get_absolute_url }}">← Volver al pedido</a>
+<div class="crud-head">
+<div>
+<p class="eyebrow">Pedido #{{ object.pk }} · {{ object.cliente }}</p>
+<h1>Cambiar estado</h1>
+<p>Estado actual: <strong>{{ object.get_estado_display }}</strong></p>
+</div>
+</div>
+<form method="post" class="crud-card">{% csrf_token %}
+<div class="form-grid">
+{% include 'componentes/formulario.html' %}
+</div>
+<div class="form-actions">
+<a class="btn-outline" href="{{ object.get_absolute_url }}">Cancelar</a>
+<button class="btn-primary" type="submit">Actualizar estado</button>
+</div>
+</form>
+</section>
+{% endblock %}

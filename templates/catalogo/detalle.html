@@ -1,0 +1,33 @@
+{% extends 'andino/base.html' %}
+{% block title %}{{ object.nombre }} | Sabores Andinos{% endblock %}
+{% block panel %}productos{% endblock %}
+{% block shell %}
+{% include 'andino/shell_start.html' with panel='productos' title='Detalle de producto' eyebrow='CATÁLOGO' subtitle='Consulta la información completa del producto.' hide_hero_button=1 %}
+<section class="detail-page-shell">
+  <div class="detail-top-link"><a href="{% url 'catalogo:lista' %}"><svg aria-hidden="true"><use href="#i-chevron-left"/></svg>Volver al catálogo</a></div>
+  <section class="panel detail-card-shell">
+    <div class="detail-headline">
+      <div>
+        <div class="detail-kicker">{{ object.categoria }} · {{ object.codigo }}</div>
+        <h2>{{ object.nombre }}</h2>
+        <p>{{ object.descripcion|default:'Producto registrado en el catálogo general.' }}</p>
+      </div>
+      <div class="detail-head-actions">
+        <a class="btn primary" href="{% url 'catalogo:editar' object.pk %}"><svg aria-hidden="true"><use href="#i-edit"/></svg>Editar producto</a>
+        {% if user.is_superuser %}<a class="btn ghost danger" href="{% url 'catalogo:eliminar' object.pk %}"><svg aria-hidden="true"><use href="#i-trash"/></svg>Eliminar</a>{% endif %}
+      </div>
+    </div>
+    <div class="summary-cards four">
+      <div class="summary-box"><span>Precio</span><strong>${{ object.precio }}</strong></div>
+      <div class="summary-box"><span>Stock disponible</span><strong>{{ object.stock }}</strong></div>
+      <div class="summary-box"><span>Stock mínimo</span><strong>{{ object.stock_minimo }}</strong></div>
+      <div class="summary-box"><span>Estado</span><strong>{% if object.activo %}Activo{% else %}Inactivo{% endif %}</strong></div>
+    </div>
+    <div class="meta-grid two">
+      <div class="meta-panel"><h3>Información general</h3><dl>{% if object.fecha_vencimiento %}<div><dt>Vencimiento</dt><dd>{{ object.fecha_vencimiento|date:'d/m/Y' }}</dd></div>{% endif %}<div><dt>Última actualización</dt><dd>{{ object.actualizado|date:'d/m/Y H:i' }}</dd></div><div><dt>Creado por</dt><dd>{{ object.creado_por|default:'—' }}</dd></div><div><dt>Actualizado por</dt><dd>{{ object.actualizado_por|default:'—' }}</dd></div></dl></div>
+      <div class="meta-panel"><h3>Observaciones</h3><div class="rich-copy">{{ object.descripcion|default:'Sin descripción registrada.'|linebreaksbr }}</div></div>
+    </div>
+  </section>
+</section>
+{% include 'andino/shell_end.html' %}
+{% endblock %}

@@ -1,0 +1,28 @@
+{% extends 'andino/base.html' %}
+{% block title %}{{ title|default:'Producto' }} | Sabores Andinos{% endblock %}
+{% block panel %}productos{% endblock %}
+{% block shell %}
+{% include 'andino/shell_start.html' with panel='productos' title=title|default:'Producto' eyebrow='GESTIÓN' subtitle='Completá los datos y guardá los cambios.' hide_hero_button=1 %}
+<section class="panel form-page-panel entity-form-shell">
+  <form method="post" class="entity-form">
+    {% csrf_token %}
+    {% if form.non_field_errors %}<div class="form-alert">{{ form.non_field_errors }}</div>{% endif %}
+    {% for hidden in form.hidden_fields %}{{ hidden }}{% endfor %}
+    <div class="entity-grid two-col">
+      {% for field in form.visible_fields %}
+      <div class="field-wrap {% if field.name == 'descripcion' %}span-2{% endif %} {% if field.name == 'activo' %}checkbox-wrap{% endif %}">
+        <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+        {{ field }}
+        {% if field.help_text %}<small class="field-help">{{ field.help_text }}</small>{% endif %}
+        {% if field.errors %}<div class="field-errors">{{ field.errors }}</div>{% endif %}
+      </div>
+      {% endfor %}
+    </div>
+    <div class="form-actions-bar">
+      <a class="btn ghost" href="{% url 'catalogo:lista' %}">Cancelar</a>
+      <button class="btn primary" type="submit">Guardar</button>
+    </div>
+  </form>
+</section>
+{% include 'andino/shell_end.html' %}
+{% endblock %}
